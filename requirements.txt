@@ -1,0 +1,14 @@
+# Versions used for the paper (Python 3.12)
+pandas==3.0.6
+numpy==2.4.6
+pyarrow==26.0.0
+openpyxl==3.1.5
+scikit-learn==1.9.1
+nltk==3.10.4
+openai==3.14.1
+openai-harmony==0.0.8
+huggingface_hub==1.31.0
+torch==2.13.0
+transformers==5.17.0
+vllm==0.29.0            # local generation and zero-shot detectors; cluster runs used 0.35.0
+matplotlib

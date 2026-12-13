@@ -1,0 +1,99 @@
+{
+  "_note": "Subjects per domain. politics / health / entertainment / sci-tech are transcribed verbatim from Table A1 of Nanabala, Mohan & Zafarani (preprints202405.0686.v1, p.14). Table A1 lists 'Alexandria Ocasio-Cortez' and 'Ron DeSantis' twice in politics; duplicates are removed here so that sampling is uniform over distinct people. The paper gives NO subject list for the financial domain even though the released data has ai_financial_and_economic_news.xlsx; that list is reconstructed by us from keyword frequencies of the 4,012 original ChatGPT finance titles (see README section 3).",
+  "politics": {
+    "prompt_domain": "politics and elections",
+    "source": "paper Table A1",
+    "subjects": [
+      "Joe Biden", "Kamala Harris", "Donald Trump", "Bernie Sanders", "Nancy Pelosi",
+      "Mitch McConnell", "Alexandria Ocasio-Cortez", "Ted Cruz", "Elizabeth Warren",
+      "Chuck Schumer", "Kevin McCarthy", "Lindsey Graham", "Cory Booker",
+      "Mitt Romney", "Andrew Cuomo", "Nikki Haley", "Pete Buttigieg",
+      "Amy Klobuchar", "Ron DeSantis", "Marco Rubio", "Stacey Abrams",
+      "Bill de Blasio", "Rand Paul", "Tom Cotton", "Kirsten Gillibrand",
+      "John Kasich", "Greg Abbott", "Jay Inslee", "Mike Pence",
+      "Ted Lieu", "Jerry Brown", "Tim Scott", "Steve Scalise",
+      "Anthony Fauci", "Dan Crenshaw", "Adam Schiff", "Marjorie Taylor Greene",
+      "Ilhan Omar", "Pete Sessions", "Maxine Waters", "Steve Bannon",
+      "Sarah Palin", "Devin Nunes", "Jared Kushner", "Ben Carson",
+      "Lisa Murkowski", "Tom Wolf", "Ron Johnson",
+      "Bill Lee", "Doug Ducey", "Chris Christie", "Janet Yellen",
+      "Ben Sasse", "Tim Walz", "John Hickenlooper", "Kay Ivey", "Michael Bloomberg",
+      "Tulsi Gabbard", "Eric Garcetti", "Martin O'Malley", "John Bel Edwards",
+      "Ralph Northam", "Julian Castro", "Robert Reich", "Kristi Noem", "Tim Ryan",
+      "Andrew Yang", "Jeff Merkley", "Jared Polis", "Richard Blumenthal", "Roy Cooper",
+      "Gavin Newsom", "Steve Bullock", "Mike Pompeo", "Kelly Loeffler",
+      "Mike DeWine", "Marsha Blackburn", "John Cornyn", "Pete Ricketts",
+      "Val Demings", "Andy Beshear", "Dianne Feinstein", "Tammy Duckworth",
+      "Jay Nixon", "Steve Mnuchin", "John Thune", "Pete Snyder", "Joni Ernst",
+      "Mark Kelly", "Amy McGrath", "Sam Brownback", "Jan Brewer", "Gary Peters",
+      "Gretchen Whitmer"
+    ]
+  },
+  "health_and_medicine": {
+    "prompt_domain": "health and medicine",
+    "source": "paper Table A1",
+    "subjects": [
+      "COVID-19", "Cancer", "HIV/AIDS", "Diabetes", "Obesity",
+      "Vaccines and Immunization", "Mental Health Disorders",
+      "Diet and Nutrition", "Addiction and Substance Abuse", "Alzheimer's Disease",
+      "Environmental Health", "Zika", "Ebola", "Chronic Diseases"
+    ]
+  },
+  "entertainment_and_celebrities": {
+    "prompt_domain": "entertainment and celebrities",
+    "source": "paper Table A1",
+    "subjects": [
+      "Taylor Swift", "Cristiano Ronaldo", "Kylie Jenner", "Kim Kardashian",
+      "Lionel Messi", "LeBron James", "Dwayne The Rock Johnson",
+      "Selena Gomez", "Beyonce", "Kevin Hart", "Ariana Grande", "Justin Bieber",
+      "Ellen DeGeneres", "Lady Gaga", "Oprah Winfrey", "Drake", "Virat Kohli",
+      "Rihanna", "Scarlett Johansson", "Jennifer Lopez", "Roger Federer", "Billie Eilish",
+      "Keanu Reeves", "Robert Downey Jr.", "Elton John", "Naomi Osaka", "Serena Williams",
+      "Shah Rukh Khan", "Priyanka Chopra Jonas", "Chris Hemsworth", "Angelina Jolie",
+      "Tom Cruise", "BTS", "Katy Perry", "Vin Diesel", "Bradley Cooper", "Pink", "Adele",
+      "Kendrick Lamar", "Travis Scott", "Steph Curry", "Akshay Kumar", "JK Rowling",
+      "Ryan Reynolds", "Paul McCartney", "Bruno Mars", "Howard Stern", "Russell Wilson",
+      "Adam Sandler", "Will Smith", "Novak Djokovic", "Tiger Woods", "Gordon Ramsay",
+      "Sean Diddy Combs", "Gal Gadot", "Conor McGregor", "Simon Cowell",
+      "Kanye West", "Shahid Kapoor", "Gigi Hadid", "Nicki Minaj",
+      "Jackie Chan", "Marshmello", "Jimmy Fallon", "Deepika Padukone", "Lewis Hamilton",
+      "Hugh Jackman", "Celine Dion", "Zac Efron", "Sofia Vergara", "Mark Wahlberg",
+      "James Charles", "Miley Cyrus", "Rowan Atkinson", "Nicole Kidman", "Rafael Nadal",
+      "Canelo Alvarez", "Phil McGraw", "Ed Sheeran", "Charlize Theron", "Ellen Pompeo",
+      "Margot Robbie", "Hrithik Roshan", "Mahendra Singh Dhoni", "Emma Watson",
+      "Shawn Mendes", "Julia Roberts", "Kevin Durant", "Saoirse Ronan", "David Beckham",
+      "Kate Middleton", "Zendaya", "Anthony Joshua", "David Guetta",
+      "Ranveer Singh", "Timothee Chalamet",
+      "Giannis Antetokounmpo", "Cardi B", "Jared Leto"
+    ]
+  },
+  "science_and_technology": {
+    "prompt_domain": "science and technology",
+    "source": "paper Table A1",
+    "subjects": [
+      "Cybersecurity", "5G Networks", "Cryptocurrency", "Blockchain",
+      "Artificial Intelligence and Machine Learning", "Internet of Things",
+      "Virtual and Augmented Reality", "Autonomous Vehicles",
+      "Social Media Algorithms", "Deepfakes and Synthetic Media", "Quantum Computing",
+      "Chemistry", "Evolution", "Stem Cell Research", "Space Exploration and Astronomy",
+      "Climate Change", "Alternative Medicine", "Nutritional Science", "Human Reproduction",
+      "Evolutionary Biology", "Energy Production", "Neuroscience"
+    ]
+  },
+  "financial_and_economic": {
+    "prompt_domain": "financial and economic",
+    "source": "reconstructed from original ChatGPT finance titles (not in paper)",
+    "subjects": [
+      "Global Economy and Recession Risk", "Geopolitical Tensions and Financial Markets",
+      "Currency and Forex Markets", "Venture Capital and Startups", "Banking",
+      "Big Tech Earnings", "Stock Market", "Cryptocurrency and Bitcoin",
+      "Central Banks and Interest Rates", "International Trade and Tariffs",
+      "Gold and Commodities", "Real Estate and Housing Market", "Mergers and Acquisitions",
+      "Consumer Sentiment", "ESG and Sustainable Investing",
+      "Sovereign Debt and Bond Markets", "IPOs", "Artificial Intelligence in Finance",
+      "Pension Funds and Retirement Savings", "Climate Change and Natural Disasters Economics",
+      "Financial Regulation and Compliance", "Oil and Energy Prices",
+      "Employment and Labor Market", "Inflation"
+    ]
+  }
+}

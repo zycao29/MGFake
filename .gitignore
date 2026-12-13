@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+AI-Generated/
+Human-Generated/
+generation_v2/outputs/
+generation_v2/release/
+pipeline/outputs/
+pipeline/release/
+pipeline/results/
+pipeline/logs/
+pipeline/og/pulled/
+pipeline/og/logs/
+pipeline/og/out/

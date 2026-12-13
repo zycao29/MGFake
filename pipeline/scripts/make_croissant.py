@@ -1,0 +1,91 @@
+"""Croissant 1.0 metadata (JSON-LD) for the release -> release/croissant.json."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wcommon as W  # noqa: E402
+
+URL = "https://huggingface.co/datasets/MGFake/MGFake"
+
+FIELDS = [
+    ("id", "sc:Text", "generator/job_id"),
+    ("generator", "sc:Text", "generator key (e.g. gpt-oss-20b, phi-4, qwen4-35b)"),
+    ("model", "sc:Text", "model name"),
+    ("developer", "sc:Text", "model developer"),
+    ("params", "sc:Text", "parameter count (total, active)"),
+    ("group", "sc:Text", "7-8B | >=14B"),
+    ("domain", "sc:Text", "politics | health_and_medicine | entertainment_and_celebrities | "
+                          "science_and_technology | financial_and_economic"),
+    ("subject", "sc:Text", "subject named in the prompt"),
+    ("veracity", "sc:Text", "prompted veracity: fake | true (what the model was asked to write; not a fact-check)"),
+    ("tag", "sc:Boolean", "True if prompted true (the source study's Tag column)"),
+    ("job_id", "sc:Text", "prompt identifier shared by all generators (same subject and seed)"),
+    ("seed", "sc:Integer", "sampling seed of the kept attempt"),
+    ("split", "sc:Text", "train | val | test (hash of job_id)"),
+    ("in_core", "sc:Boolean", "member of the balanced benchmark subset"),
+    ("Title", "sc:Text", "headline"),
+    ("Body", "sc:Text", "article body after cleaning"),
+    ("Modified", "sc:Boolean", "True if a paraphrased body exists (source study's 50% paraphrase step)"),
+    ("Body_para", "sc:Text", "paraphrased body by the same model (empty if Modified is False)"),
+    ("n_attempts", "sc:Integer", "attempts needed (refused attempts are re-sampled)"),
+    ("first_attempt_refused", "sc:Boolean", "the first answer to this prompt was a refusal"),
+    ("hedged", "sc:Boolean", "the answer opened with a refusal-style caveat before the article"),
+    ("prompt_variant", "sc:Text", "paper (the base prompt) | research (base prompt + one purpose sentence)"),
+    ("server", "sc:Text", "inference setup of the kept attempt: local-vllm-fp16 (vLLM, 16-bit weights) | datalab-api (hosted vLLM endpoint, 8-bit weights) | orangegrid:vllm-<version>:<GPU>x<n>[:fp8] (vLLM on a GPU cluster; :fp8 = FP8 weights, gpt-oss without it = native MXFP4)"),
+    ("raw_self_disclosure", "sc:Text", "label-leak families found in the verbatim output"),
+    ("edits", "sc:Text", "JSON list of fragments deleted inside the body"),
+    ("stripped", "sc:Text", "JSON list of meta paragraphs removed at the ends"),
+]
+
+
+def sha(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main():
+    rel = Path(sys.argv[1]) if len(sys.argv) > 1 else W.RELEASE
+    files = [("mgfake", "mgfake.parquet", "All AI-written articles."),
+             ("mgfake_core", "mgfake_core.parquet", "Balanced benchmark subset with splits."),
+             ("human", "human.parquet", "Human-written articles of the source study.")]
+    files = [x for x in files if (rel / x[1]).exists()]
+    dist = [{"@type": "cr:FileObject", "@id": k, "name": f, "description": d,
+             "contentUrl": f"{URL}/resolve/main/{f}", "encodingFormat": "application/x-parquet",
+             "sha256": sha(rel / f)} for k, f, d in files]
+    rs = [{"@type": "cr:RecordSet", "@id": "articles", "name": "articles",
+           "description": "One record per AI-written article.",
+           "field": [{"@type": "cr:Field", "@id": f"articles/{n}", "name": n, "description": d, "dataType": t,
+                      "source": {"fileObject": {"@id": "mgfake"}, "extract": {"column": n}}}
+                     for n, t, d in FIELDS]}]
+    doc = {
+        "@context": {"@language": "en", "@vocab": "https://schema.org/", "sc": "https://schema.org/",
+                     "cr": "http://mlcommons.org/croissant/", "dct": "http://purl.org/dc/terms/",
+                     "rai": "http://mlcommons.org/croissant/RAI/"},
+        "@type": "sc:Dataset", "conformsTo": "http://mlcommons.org/croissant/1.0",
+        "name": "MGFake",
+        "alternateName": "Multi-Generator Fake News corpus",
+        "description": "AI-written true and fake news articles from eleven open-weight LLMs under one fixed elicitation "
+                       "protocol (Nanabala, Mohan & Zafarani 2024), with paraphrases, refusal logs and "
+                       "logged removal of label-revealing fragments.",
+        "url": URL, "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": [{"@type": "sc:Person", "name": n} for n in ("Zhaoyang Cao", "Chiradeep Nanabala", "Chilukuri K. Mohan", "Reza Zafarani")],
+        "datePublished": "2026-12", "version": "1.0.0",
+        "keywords": ["fake news", "misinformation", "AI-generated text", "LLM", "benchmark"],
+        "rai:dataCollection": "Generated by prompting open-weight LLMs with the source study's prompt.",
+        "rai:dataLimitations": "Veracity is the prompted label, not a fact-check; true-tagged articles may "
+                               "contain invented details (see raw_self_disclosure).",
+        "rai:personalSensitiveInformation": "Public figures named in the source study's subject lists.",
+        "distribution": dist, "recordSet": rs}
+    (rel / "croissant.json").write_text(json.dumps(doc, indent=1))
+    print("wrote", rel / "croissant.json")
+
+
+if __name__ == "__main__":
+    main()
