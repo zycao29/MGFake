@@ -1,7 +1,7 @@
 # MGFake
 
 Code for **MGFake (Multi-Generator Fake news corpus)**: AI-written true and fake news articles from
-eleven open-weight LLMs (208,648 articles, 101,762 paired paraphrases). All the models answer one shared
+eleven open-weight LLMs (208,648 articles). All the models answer one shared
 prompt manifest. The pipeline adds refusal-aware rejection sampling, minimal-intervention leakage control,
 and a five-detector benchmark.
 
