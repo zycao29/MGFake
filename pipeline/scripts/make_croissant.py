@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wcommon as W  # noqa: E402
 
-URL = "https://huggingface.co/datasets/MGFake/MGFake"
+URL = "https://huggingface.co/datasets/zycaodata/MGFake"
 
 FIELDS = [
     ("id", "sc:Text", "generator/job_id"),
