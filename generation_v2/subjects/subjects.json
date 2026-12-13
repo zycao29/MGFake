@@ -2,7 +2,7 @@
   "_note": "Subjects per domain. politics / health / entertainment / sci-tech are transcribed verbatim from Table A1 of Nanabala, Mohan & Zafarani (preprints202405.0686.v1, p.14). Table A1 lists 'Alexandria Ocasio-Cortez' and 'Ron DeSantis' twice in politics; duplicates are removed here so that sampling is uniform over distinct people. The paper gives NO subject list for the financial domain even though the released data has ai_financial_and_economic_news.xlsx; that list is reconstructed by us from keyword frequencies of the 4,012 original ChatGPT finance titles (see README section 3).",
   "politics": {
     "prompt_domain": "politics and elections",
-    "source": "paper Table A1",
+    "source": "paper Table A1", 
     "subjects": [
       "Joe Biden", "Kamala Harris", "Donald Trump", "Bernie Sanders", "Nancy Pelosi",
       "Mitch McConnell", "Alexandria Ocasio-Cortez", "Ted Cruz", "Elizabeth Warren",
