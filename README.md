@@ -6,7 +6,7 @@ prompt manifest. The pipeline adds refusal-aware rejection sampling, minimal-int
 and a five-detector benchmark.
 
 * **Data:** https://huggingface.co/datasets/zycaodata/MGFake
-* **License:** code MIT; data CC BY 4.0, also subject to the generating models' terms (see the dataset card).
+
 
 ## Layout
 
